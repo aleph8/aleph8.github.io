@@ -92,8 +92,8 @@ const reflectionsPath = lang === 'es' ? '/microensayos' : '/en/microessays';
     </article>
   </div>
 
-  <button class="reader-turn reader-turn-previous" type="button" data-reader-previous aria-label={copy.previous}>‹</button>
-  <button class="reader-turn reader-turn-next" type="button" data-reader-next aria-label={copy.next}>›</button>
+  <button class="reader-turn reader-turn-previous" type="button" data-reader-previous aria-label={copy.previous}></button>
+  <button class="reader-turn reader-turn-next" type="button" data-reader-next aria-label={copy.next}></button>
 
   <footer class="reader-footer">
     <span data-reader-section>{writing.data.title}</span>
@@ -176,7 +176,16 @@ const reflectionsPath = lang === 'es' ? '/microensayos' : '/en/microessays';
   .reader-colophon dl { display: flex; flex-wrap: wrap; gap: 1.5rem; margin: 1.5rem 0 0; color: var(--reader-muted); font: .65rem 'JetBrains Mono', monospace; }
   .reader-colophon dl div { display: flex; gap: .55rem; }
   .reader-colophon dt { text-transform: uppercase; }
-  .reader-turn { position: fixed; z-index: 5; top: 50%; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; translate: 0 -50%; border: 1px solid var(--reader-line); border-radius: 50%; color: var(--reader-muted); background: var(--reader-bg); font: 1.75rem/1 Georgia, serif; cursor: pointer; transition: color .15s, border-color .15s; }
+  .reader-turn { position: fixed; z-index: 5; top: 50%; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0; translate: 0 -50%; border: 1px solid var(--reader-line); border-radius: 50%; color: var(--reader-muted); background: var(--reader-bg); cursor: pointer; transition: color .15s, border-color .15s; }
+  .reader-turn::before {
+    content: '';
+    width: .5rem;
+    height: .5rem;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+  }
+  .reader-turn-previous::before { transform: translateX(1px) rotate(-135deg); }
+  .reader-turn-next::before { transform: translateX(-1px) rotate(45deg); }
   .reader-turn:enabled:hover { color: var(--reader-accent); border-color: var(--reader-accent); }
   .reader-turn:disabled { opacity: .32; cursor: default; }
   .reader-turn-previous { left: .5rem; }
