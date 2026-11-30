@@ -8,8 +8,12 @@ tags:
   - philosophy
   - sociology
 translationKey: from-insignificant-to-meaning
-branch: null
+branch: sentido-vital
 image: "../../../assets/blog/de-lo-insignificante-al-sentido.webp"
+relations:
+  - type: investigates
+    target: cuando-se-pierde-el-sentido
+    date: 2026-11-30
 ---
 
 El ser humano no es más que un agregado de algo que está por encima de él. Poner en el centro de todo a la propia humanidad no es más que una muestra de los aires de grandeza de la especie humana. Formamos parte de algo más grande de lo que nosotros somos, y probablemente seremos; llámalo Mundo, Naturaleza, Vida o Universo. Todo lo nombrado está en un orden de magnitud superior a nosotros.

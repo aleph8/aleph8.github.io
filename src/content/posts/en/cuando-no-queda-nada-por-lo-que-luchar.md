@@ -9,10 +9,11 @@ tags:
   - sociology
 title: 'When There Is Nothing Left to Fight For'
 translationKey: cuando-no-queda-nada-por-lo-que-luchar
+branch: sentido-vital
 type: microessay
 ---
 
-> _"He who fights with monsters should be careful lest he thereby become a monster. And if you gaze long into an abyss, the abyss also gazes into you."_ — Friedrich Nietzsche
+> _"He who fights with monsters should be careful lest he thereby become a monster. And if you gaze long into an abyss, the abyss also gazes into you."_ <span class="quote-attribution">— Friedrich Nietzsche</span>
 
 ### Introduction
 

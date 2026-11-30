@@ -1,6 +1,6 @@
 ---
 author: aleph
-branch: null
+branch: sentido-vital
 description: ''
 draft: false
 image: ../../../assets/blog/de-lo-insignificante-al-sentido.webp

@@ -14,6 +14,9 @@ const posts = (await getCollection('posts'))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 6);
 
+const latestPublication = (await localizedWritings(lang as Locale, undefined, showDrafts))
+  .find(writing => writing.data.type === 'article' || writing.data.type === 'microessay');
+
 const blogPath = lang === 'es' ? '/blog' : `/${lang}/blog`;
 const reflectionsPath = lang === 'es' ? '/microensayos' : `/${lang}/microessays`;
 const docsPath = lang === 'es' ? '/projects' : `/${lang}/projects`;
@@ -29,10 +32,37 @@ const localizedProjects = allProjectsDocs
 <BaseLayout title={t('hero.title')} description={t('hero.description')} lang={lang}>
 
   <!-- Hero -->
-  <section aria-labelledby="hero-headline" class="pt-16 pb-6 md:pt-24 md:pb-8">
+  <section aria-labelledby="hero-headline" class="pt-4 pb-6 md:pt-6 md:pb-8">
     <p class="text-sm font-mono text-neutral-500 tracking-wide mb-3">
       {t('hero.title')}
     </p>
+    {latestPublication && (
+      <a
+        href={writingUrl(latestPublication)}
+        class="group mb-5 flex items-center gap-3 rounded-sm border border-neutral-200 bg-white px-3 py-2 transition-colors hover:border-accent/50 sm:gap-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+      >
+        {latestPublication.data.image && (
+          <Image
+            src={latestPublication.data.image}
+            alt=""
+            width={240}
+            height={144}
+            format="webp"
+            class="h-12 w-20 shrink-0 rounded-sm object-cover sm:h-15 sm:w-25"
+          />
+        )}
+        <span class="min-w-0 flex-1">
+          <span class="block font-mono text-xs text-accent">
+            {lang === 'es' ? 'Última publicación' : 'Latest publication'}
+          </span>
+          <span class="mt-1 block text-sm font-medium leading-snug transition-colors group-hover:text-accent">
+            {latestPublication.data.title}
+          </span>
+        </span>
+        <span aria-hidden="true" class="text-neutral-500 transition-colors group-hover:text-accent">→</span>
+      </a>
+    )}
+
     <h1 id="hero-headline" class="text-3xl md:text-4xl font-semibold tracking-tight leading-snug mb-4">
       {lang === 'es' ? (
         <><span class="text-accent">Seguridad</span>, IA y construcción de cosas.</>
@@ -50,6 +80,7 @@ const localizedProjects = allProjectsDocs
           'To be <span class="text-accent">surprised</span> is to begin to understand.', // Ortega y Gasset, The Revolt of the Masses
         ],
         es: [
+          'Habitando con <span class="text-accent">monstruos</span> sin ser uno.',
           'Rompiendo cosas para <span class="text-accent">entenderlas</span>.',
           'Tecnología al <span class="text-accent">servicio</span> de la memoria.',
           'Probablemente estoy trabajando en algo <span class="text-accent">nuevo</span>.',
@@ -61,12 +92,6 @@ const localizedProjects = allProjectsDocs
       const el = document.getElementById('hero-headline');
       if (el) el.innerHTML = list[Math.floor(Math.random() * list.length)];
     </script>
-    <!-- Context badge - below name, accent style -->
-    <span class="inline-flex items-center gap-2 text-xs font-mono text-accent mb-6">
-      <span class="w-1.5 h-1.5 rounded-full bg-accent shrink-0"></span>
-      {t('hero.badge')}
-    </span>
-
     <p class="text-neutral-500 text-lg leading-relaxed max-w-md mb-6">
       {t('hero.description')}
     </p>

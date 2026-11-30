@@ -3,19 +3,23 @@ title: "Cuando no queda nada por lo que luchar"
 type: microessay
 pubDate: 2026-11-29
 translationKey: cuando-no-queda-nada-por-lo-que-luchar
+branch: sentido-vital
 draft: false
 image: ../../../assets/blog/despair-in-the-ink.webp
 relations:
   - type: tension
     target: from-insignificant-to-meaning
     date: 2026-11-29
+  - type: investigates
+    target: cuando-se-pierde-el-sentido
+    date: 2026-11-30
 tags:
   - psychology
   - philosophy
   - sociology
 ---
 
-> _"Quien con monstruos lucha cuide de no convertirse a su vez en monstruo. Cuando miras largo tiempo a un abismo, el abismo también mira dentro de ti."_ - Friedrich Nietzsche
+> _"Quien con monstruos lucha cuide de no convertirse a su vez en monstruo. Cuando miras largo tiempo a un abismo, el abismo también mira dentro de ti."_ <span class="quote-attribution">— Friedrich Nietzsche</span>
 
 ### Introducción
 

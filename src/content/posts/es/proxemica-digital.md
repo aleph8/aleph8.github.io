@@ -12,6 +12,9 @@ relations:
   - type: related
     target: banal-friendship
     date: 2026-10-19
+  - type: investigates
+    target: en-que-se-basa-la-amistad
+    date: 2026-11-30
 ---
 
 Hay personas que actúan con todas las libertades del mundo tras conocerte un poco ... es probable que te hayas encontrado con alguna a lo largo de tu vida; se acercan demasiado y se toman confianzas excesivas, sea de forma consciente o inconsciente. En ocasiones puede provocar situaciones incómodas, por esa perturbación del espacio vital.
